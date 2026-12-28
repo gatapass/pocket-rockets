@@ -1,0 +1,95 @@
+name: Compiler le jeu
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  GODOT: "4.5.2"
+
+jobs:
+  windows:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Déballer le jeu
+        run: |
+          mkdir -p sortie captures journaux
+          if [ -f jeu.zip ]; then rm -rf jeu && unzip -q jeu.zip -d jeu; fi
+          test -f jeu/project.godot || { echo "::error::Je ne trouve pas jeu.zip à la racine du dépôt."; exit 1; }
+
+      - name: Garder Godot en cache
+        id: cache
+        uses: actions/cache@v5
+        with:
+          path: ~/godot
+          key: godot-${{ env.GODOT }}
+
+      - name: Télécharger Godot
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/godot && cd ~/godot
+          B=https://github.com/godotengine/godot/releases/download/${GODOT}-stable
+          curl -fsSL -o g.zip  $B/Godot_v${GODOT}-stable_linux.x86_64.zip
+          curl -fsSL -o t.tpz  $B/Godot_v${GODOT}-stable_export_templates.tpz
+          unzip -q g.zip && mv Godot_v${GODOT}-stable_linux.x86_64 godot && chmod +x godot
+          unzip -q t.tpz templates/windows_release_x86_64.exe templates/version.txt
+          rm g.zip t.tpz
+
+      - name: Installer les modèles d'export
+        run: |
+          D=~/.local/share/godot/export_templates/${GODOT}.stable
+          mkdir -p "$D" && cp ~/godot/templates/* "$D/"
+
+      - name: Importer les fichiers du jeu
+        run: |
+          timeout 900 ~/godot/godot --headless --path jeu --import > journaux/0-import.txt 2>&1 || true
+          timeout 600 ~/godot/godot --headless --path jeu --import 2>&1 | tee journaux/1-import.txt
+          if grep -qE "Parse Error|Compile Error|Failed to load script" journaux/1-import.txt; then
+            echo "## Une erreur dans le code : copie ces lignes à Claude" >> $GITHUB_STEP_SUMMARY
+            { echo '```'; grep -E -A3 "Parse Error|Compile Error|Failed to load script" journaux/1-import.txt | head -60; echo '```'; } >> $GITHUB_STEP_SUMMARY
+            exit 1
+          fi
+
+      - name: Compiler pour Windows
+        run: |
+          timeout 900 ~/godot/godot --headless --path jeu --export-release "Windows" "$PWD/sortie/PocketRockets.exe" 2>&1 | tee journaux/2-export.txt
+          test -s sortie/PocketRockets.exe
+          cp README.md sortie/LISEZ-MOI.txt 2>/dev/null || true
+          printf '@echo off\r\nrem Rendu simplifie, pour les PC sans carte graphique recente\r\nstart "" "%%~dp0PocketRockets.exe" --rendering-method gl_compatibility\r\n' > "sortie/Lancer sur un vieux PC.bat"
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: PocketRockets-Windows
+          path: sortie
+
+      - name: Test automatique (courses jouées par l'ordi)
+        continue-on-error: true
+        run: |
+          timeout 900 ~/godot/godot --headless --audio-driver Dummy --path jeu -- --test 2>&1 | tee journaux/3-test.txt || true
+          if grep -qE "SCRIPT ERROR|Parse Error" journaux/3-test.txt || ! grep -q "AUTOTEST TERMINE" journaux/3-test.txt; then
+            echo "## Le test a repéré des erreurs : copie ces lignes à Claude" >> $GITHUB_STEP_SUMMARY
+            { echo '```'; grep -E -A3 "SCRIPT ERROR|Parse Error" journaux/3-test.txt | sort -u | head -60; tail -n 5 journaux/3-test.txt; echo '```'; } >> $GITHUB_STEP_SUMMARY
+          else
+            echo "## Test automatique : tout est bon" >> $GITHUB_STEP_SUMMARY
+          fi
+
+      - name: Vraies captures d'écran
+        continue-on-error: true
+        timeout-minutes: 32
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 libgl1 >/dev/null
+          timeout 1800 xvfb-run -a -s "-screen 0 1280x720x24" ~/godot/godot --rendering-method gl_compatibility --rendering-driver opengl3 --audio-driver Dummy --resolution 1280x720 --path jeu -- --captures="$PWD/captures" 2>&1 | tee journaux/4-captures.txt || true
+
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: Captures-et-journaux
+          path: |
+            captures
+            journaux
