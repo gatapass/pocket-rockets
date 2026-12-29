@@ -4,8 +4,13 @@ on:
   push:
   workflow_dispatch:
 
+# écriture : nécessaire pour publier la Release
 permissions:
-  contents: read
+  contents: write
+
+# deux envois coup sur coup : on ne publie pas deux fois en même temps
+concurrency:
+  group: compiler-${{ github.ref }}
 
 env:
   GODOT: "4.5.2"
@@ -67,6 +72,42 @@ jobs:
         with:
           name: PocketRockets-Windows
           path: sortie
+
+      - name: Publier la Release (le lien pour les copains)
+        if: github.ref_name == github.event.repository.default_branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(sed -n 's/^config\/version="\(.*\)"/\1/p' jeu/project.godot)
+          test -n "$V" || { echo "::error::Numéro de version introuvable dans jeu.zip."; exit 1; }
+          mkdir -p publier
+          cp sortie/PocketRockets.exe publier/PocketRockets.exe
+          cp "sortie/Lancer sur un vieux PC.bat" publier/Vieux-PC.bat
+          {
+            echo "Télécharge **PocketRockets.exe** juste en dessous et lance-le : rien à installer."
+            echo
+            echo "Si Windows affiche un avertissement bleu : « Informations complémentaires », puis « Exécuter quand même »."
+            echo
+            echo "Écran noir ou PC ancien : prends aussi **Vieux-PC.bat**, mets-le dans le même dossier et lance-le à la place."
+            echo
+            echo "En ligne, tout le monde doit avoir la même version."
+            echo
+            echo "## Nouveautés"
+            awk -v t="## Version $V" '$0==t{f=1;next} /^## /{f=0} f' jeu/LISEZMOI.md
+          } > notes.md
+          if gh release view "v$V" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            # même numéro de version : on remplace les fichiers
+            gh release upload "v$V" publier/* --clobber --repo "$GITHUB_REPOSITORY"
+            gh release edit "v$V" --notes-file notes.md --latest --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "v$V" publier/* --target "$GITHUB_SHA" --title "Pocket Rockets $V" --notes-file notes.md --latest --repo "$GITHUB_REPOSITORY"
+          fi
+          {
+            echo "## Version $V publiée"
+            echo "Le lien à donner aux copains, toujours le même :"
+            echo
+            echo "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/latest"
+          } >> $GITHUB_STEP_SUMMARY
 
       - name: Test automatique (courses jouées par l'ordi)
         continue-on-error: true
