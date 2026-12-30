@@ -4,7 +4,14 @@ Course de petites voitures pour grandes andouilles. 1 à 8 joueurs : jusqu'à 4 
 
 ## Deux jeux en un
 
-Au salon, « Façon de jouer » : **Vue du dessus** (façon petites voitures sur la table) ou **Kart** (caméra derrière, petit saut, long dérapage, mini-turbo quand tu relâches). Tous les circuits, objets et modes marchent dans les deux.
+Au salon, « Façon de jouer » : **Vue du dessus** (façon petites voitures sur la table) ou **Kart** (caméra derrière, petit saut, long dérapage, relances au bouton Turbo). Tous les circuits, objets et modes marchent dans les deux.
+
+**Déraper en Kart** : garde Déraper appuyé dans un virage. Un rond se remplit au-dessus de la jauge ; dès qu'il passe au vert, appuie sur Turbo sans lâcher le dérapage. Trois fois de suite, et la dernière poussée est la plus forte. Trop tôt, ça fait pfft.
+
+**Mode « Tous à l'écran »** : une seule caméra, vue du dessus, qui suit la tête de course. Qui sort de l'image est éliminé.
+
+- *Par manches* : le dernier encore là marque 2 points, le deuxième 1, le premier largué en perd 1 ; tout le monde repart du dernier point de passage.
+- *Retour direct* : tu perds 1 point et tu reviens tout de suite ; passer en tête un point de passage sur trois rapporte 2 points.
 
 ## Compiler (GitHub)
 
@@ -35,7 +42,26 @@ Dans l'atelier, « Exporter en fichier » crée un `.pocket`. Pour en récupére
 
 ## Jouer en ligne
 
-L'hôte ouvre le port **24242 en UDP** sur sa box, redirigé vers son PC. Le jeu tente de le faire tout seul (UPnP) et affiche le résultat dans le salon, avec les adresses à donner aux copains. Tout le monde doit avoir la même version.
+L'hôte clique sur « Héberger » et donne à ses copains le **code de 6 caractères** affiché au salon. Ils le tapent dans « Je rejoins un pote », et c'est tout. Tout le monde doit avoir la même version.
+
+Le jeu demande tout seul à la box d'ouvrir le port (UPnP). Si le salon affiche un message rouge, « Comment faire ? » explique quel réglage activer sur ta box. Sans UPnP : redirige le port **24242 en UDP** vers le PC de l'hôte.
+
+**Mes copains** : ajoute un copain avec son code. Quand il ouvre une partie, le jeu te prévient et tu le rejoins en un clic.
+
+## Réglages de la partie
+
+Bouton « Réglages de la partie » au salon, seul comme en ligne, et aussi en pause pour celui qui héberge. Tout change en direct, sauf les deux jauges de décor.
+
+| Onglet | Dedans |
+|---|---|
+| La course | Vitesse, glisse, power-ups, doubles cadeaux, décor fixe, décor qui bouge |
+| Les règles | Aide aux derniers, chocs entre voitures, éclaboussures à l'écran, circuit neuf à chaque course |
+| Les armes | Chaque arme : présente ou non, puissance, durée, portée |
+| Le salon | Vote du circuit, pause pour tous, verrou, places, nom, mot de passe (en ligne) |
+
+## Les armes
+
+Tu peux en porter deux : tu tires celle du grand rond, puis l'autre prend sa place. Tire en gardant une direction vers l'avant ou vers l'arrière pour choisir le sens. Leur mode d'emploi est dans Options, onglet « Jeu ».
 
 ## Commandes
 
@@ -43,13 +69,70 @@ L'hôte ouvre le port **24242 en UDP** sur sa box, redirigé vers son PC. Le jeu
 |---|---|---|---|
 | Rouler / freiner | Z / S | ↑ / ↓ | RT / LT, ou R2 / L2 |
 | Tourner | Q / D | ← / → | Stick gauche ou croix |
-| Déraper (remplit le turbo) | Espace | L | RB ou R1 |
+| Déraper (remplit le turbo) | Espace | L | LB ou L1 |
 | Turbo | F | M | A ou ✕ |
 | Objet | E | K | X ou □ |
 | Klaxon | A | J | Y ou △ |
 | Pause | Échap | Échap | Start ou Options |
 
-Tout se change dans Options, clavier et manettes. Pour les manettes, deux réglages tout prêts : « Gâchettes » (celui du tableau) et « Boutons » (A ou ✕ pour rouler, B ou ○ pour freiner, Y ou △ turbo, LB ou L1 klaxon). Dans les menus, B ou ○ revient en arrière. F11 bascule le plein écran dans les menus.
+Tout se change dans Options, clavier et manettes. Pour les manettes, deux réglages tout prêts : « Gâchettes » (celui du tableau) et « Boutons » (A ou ✕ pour rouler, B ou ○ pour freiner, Y ou △ turbo, RB ou R1 klaxon). F11 bascule le plein écran dans les menus.
+
+## Les menus à la manette
+
+| Bouton | Effet |
+|---|---|
+| Stick ou croix | Se déplacer (maintiens pour défiler) et bouger les curseurs |
+| A ou ✕ | Valider, ouvrir une liste, ouvrir le clavier à l'écran sur un champ de texte |
+| B ou ○ | Retour, fermer une liste, annuler |
+| LB / RB, ou L1 / R1 | Changer d'onglet ou de décor (options, circuits, championnat), de joueur (garage) |
+| Start ou Options | Lancer la course au salon, valider le garage |
+
+Avec une manette, « Exporter » range le fichier dans tes Documents, et « Importer » cherche dans Documents, Téléchargements et sur le Bureau : les fenêtres de fichiers de Windows ne se pilotent pas à la manette.
+
+## Version 0.7.0
+
+- Quatre nouveaux mondes : piscine gelée, forêt, fête foraine et salon de Noël. 87 circuits en tout, plus les arènes
+- Vrai dénivelé : grandes descentes, étages, ponts et circuits en huit où la piste passe au-dessus d'elle-même
+- 25 armes. Nouvelles : mitraillette à bouchons, prout, chope de bière, tache d'huile et la chiasse, qui remplace la vinaigrette
+- Le marteau est un vrai marteau géant qui s'abat, avec le bruit qui va avec
+- Armes renforcées après mesure : l'enclume tombait toujours à côté d'une voiture qui roule, et bombe et feu d'artifice partaient dans le décor en virage. Elles touchent, maintenant
+- Deux armes à la fois, doubles cadeaux, et tir vers l'avant ou vers l'arrière
+- Réglages de la partie en quatre onglets, seul ou en ligne : jauges de course, règles, puissance, durée et portée de chaque arme
+- Éclaboussures à l'écran selon ce sur quoi tu roules : boue, neige, huile… Une case permet de les couper
+- Options en onglets, accessibles partout, même en pause : luminosité, contraste, couleurs, secousses, champ de vision, compteurs images/s, CPU, GPU, RAM, ping
+- En ligne : code de 6 caractères, mot de passe, verrou, nombre de places, copains en favori, vote du circuit, exclure un joueur, et un retardataire attend la fin de la course au lieu d'être refusé
+- En ligne : bien moins de saccades, les commandes perdues en route sont renvoyées
+- L'hôte peut choisir que sa pause arrête tout le monde, avec reprise au dernier point de passage. En partie normale, ta voiture roule doucement toute seule pendant ta pause
+- Circuits fabriqués au hasard depuis le salon et le championnat, avec un nom modifiable
+- Corrigé : voitures qui glissaient avant le départ, accélérateurs sous les roues à la reprise, effets d'attaque qui restaient d'une manche à l'autre
+- Corrigé : mer trop haute et bateaux en l'air sur la plage, nœud des cadeaux, suspensions du 4x4 et détails de plusieurs véhicules
+- Nouvelle icône, une fusée sur roues, et une image Pocket Rockets au lancement à la place de l'écran rouge
+
+## Version 0.6.0
+
+- Les 22 véhicules sont redessinés : carrés, simples et fermés, comme les petites voitures d'époque. Plus de pilotes, de vrais passages de roues, et le cylindre du rouleau compresseur tourne enfin
+- Nouveau mode « Tous à l'écran » : une seule image pour tout le monde. Trop loin derrière, tu sautes. Partie en 10, 15 ou 20 points, par manches ou avec retour direct
+- Les voitures glissent vraiment : jusqu'ici leur élan suivait toujours le nez, donc les deux façons de jouer se conduisaient pareil
+- Conduite Kart refaite : saut, long dérapage que tu resserres ou ouvres au volant, et jusqu'à trois relances en appuyant sur Turbo quand le rond passe au vert. Un beau saut donne aussi une poussée
+- Déraper passe au-dessus du frein (LB ou L1). Les anciens réglages de manette sont convertis une seule fois
+- Points de passage plus nombreux et obligatoires : couper à la corde te ramène juste avant
+- Loopings : la voiture et la caméra entrent et sortent sans à-coup, et ils se jouent aussi vus du dessus
+- Plus de pseudo géant devant la caméra en Kart, et une voiture collée derrière toi s'efface
+- Plus rien ne tremble à la fin de la course
+- Les pilotes ordi ont chacun leur couleur et leur motif, au hasard
+
+## Version 0.5.0
+
+- Manette dans tous les menus : valider, revenir, listes, onglets, clavier à l'écran, et un cadre jaune qui montre où tu es
+- Sauts refaits : plus aucune bordure en travers de la piste, bord d'appel peint à plat, réception en pente, panneaux avant chaque tremplin
+- Chasse à tout ce qui dépassait : damier, flaques, accélérateurs, lignes et bordures épousent maintenant le relief ; plus rien ne traîne dans les trous
+- Billard refait : tapis uni, piste tracée à la craie, vrai paquet de billes à casser, une seule queue, un seul triangle, verres et craies sur le cadre, lampe au-dessus
+- Planches au-dessus du vide sur le billard : elles étaient découpées avec le trou, c'est réparé
+- Nouveau décor, le Casino : jetons, dés géants, roulettes, bandits manchots, plateaux tournants
+- Nouveau décor, le Flipper : bumpers qui éjectent, batteurs, billes d'acier, ressorts, fronton lumineux
+- 8 circuits à loopings et virages relevés, réservés à la vue Kart
+- 63 circuits et 11 arènes en tout, trois nouvelles coupes
+- Atelier : curseurs pour les bumpers et batteurs, les plateaux tournants, les virages relevés et les loopings
 
 ## Version 0.4.0
 
