@@ -4,9 +4,15 @@ Course de petites voitures pour grandes andouilles. 1 à 8 joueurs : jusqu'à 4 
 
 ## Deux jeux en un
 
-Au salon, « Façon de jouer » : **Vue du dessus** (façon petites voitures sur la table) ou **Kart** (caméra derrière, petit saut, long dérapage, relances au bouton Turbo). Tous les circuits, objets et modes marchent dans les deux.
+Au salon, deux gros boutons : **Vue du dessus** (façon petites voitures sur la table) ou **Vue de derrière** (caméra derrière la voiture, petit saut, long dérapage, relances au bouton Turbo). Tous les circuits, objets et modes marchent dans les deux.
 
-**Déraper en Kart** : garde Déraper appuyé dans un virage. Un rond se remplit au-dessus de la jauge ; dès qu'il passe au vert, appuie sur Turbo sans lâcher le dérapage. Trois fois de suite, et la dernière poussée est la plus forte. Trop tôt, ça fait pfft.
+**Déraper en vue de derrière** : garde Déraper appuyé dans un virage. Un rond se remplit au-dessus de la jauge ; dès qu'il passe au vert, appuie sur Turbo sans lâcher le dérapage. Trois fois de suite, et la dernière poussée est la plus forte. Trop tôt, ça fait pfft.
+
+**Le départ** : accélère pile quand le « 1 » disparaît, tu pars un poil devant. Trop tôt, les roues patinent.
+
+**L'aspiration** : colle-toi derrière quelqu'un, l'air te tire, décale-toi et double.
+
+**La fin de course** : dès que le premier arrive, un compte à rebours de 15 secondes s'affiche en haut pour les autres (réglable jusqu'à 30).
 
 **Mode « Tous à l'écran »** : une seule caméra, vue du dessus, qui suit la tête de course. Qui sort de l'image est éliminé.
 
@@ -16,7 +22,7 @@ Au salon, « Façon de jouer » : **Vue du dessus** (façon petites voitures sur
 ## Compiler (GitHub)
 
 1. Crée un dépôt vide, privé ou public.
-2. Mets dedans, à la racine, les 3 éléments de cette archive : `.github`, `jeu.zip`, `README.md`. **Ne décompresse pas `jeu.zip`**, GitHub s'en charge.
+2. Mets dedans, à la racine, le dossier `.github`, tous les fichiers `jeu-1.zip`, `jeu-2.zip`… et `README.md`. **Ne décompresse pas les zips**, GitHub s'en charge et les réunit.
 3. Onglet **Actions** : « Compiler le jeu » démarre tout seul.
 4. Quand la pastille est verte, ouvre l'exécution et télécharge **PocketRockets-Windows** en bas de page.
 
@@ -24,7 +30,7 @@ Au salon, « Façon de jouer » : **Vue du dessus** (façon petites voitures sur
 
 ## Mettre à jour
 
-Remplace `jeu.zip` par le nouveau. Rien d'autre à toucher, sauf indication contraire.
+Remplace les fichiers `jeu-1.zip`, `jeu-2.zip`… par les nouveaux. En venant de la 0.7.0 : supprime l'ancien `jeu.zip` et remplace aussi `.github/workflows/compiler.yml`.
 
 ## Lancer le jeu
 
@@ -34,7 +40,9 @@ Tes réglages et circuits sont rangés par Windows dans `%APPDATA%\Godot\app_use
 
 ## Championnat
 
-Au salon, bouton **Championnat** : prends une coupe toute prête ou compose ton programme (circuits, tes créations, arènes), règle la pause et lance. Barème par course : 10, 8, 6, 5, 4, 3, 2, 1. À 0 seconde de pause, c'est l'hôte qui lance la suite.
+Au salon, bouton **Championnat** : prends une coupe toute prête ou compose ton programme (circuits, tes créations, arènes), choisis la vue (dessus, derrière ou mélangées), règle la pause et lance. Barème par course : 10, 8, 6, 5, 4, 3, 2, 1. À 0 seconde de pause, c'est l'hôte qui lance la suite.
+
+**Championnat au hasard** : choisis une coupe, le nombre de courses, et tous les circuits sont fabriqués d'un coup. Le bouton ↻ remplace une course qui ne te plaît pas.
 
 ## Partager des circuits
 
@@ -50,12 +58,13 @@ Le jeu demande tout seul à la box d'ouvrir le port (UPnP). Si le salon affiche 
 
 ## Réglages de la partie
 
-Bouton « Réglages de la partie » au salon, seul comme en ligne, et aussi en pause pour celui qui héberge. Tout change en direct, sauf les deux jauges de décor.
+Bouton « Réglages de la partie » au salon, seul comme en ligne, et aussi en pause pour celui qui héberge. Tout change en direct, sauf la jauge marquée d'une étoile.
 
 | Onglet | Dedans |
 |---|---|
-| La course | Vitesse, glisse, power-ups, doubles cadeaux, décor fixe, décor qui bouge |
-| Les règles | Aide aux derniers, chocs entre voitures, éclaboussures à l'écran, circuit neuf à chaque course |
+| La course | Vitesse, power-ups, doubles cadeaux, choses qui bougent, décor fixe, durée du clignotement, temps pour finir |
+| La conduite | Glisse, simulation et aspiration, avec un réglage par vue |
+| Les règles | Nombre de voitures, aide aux derniers, chocs entre voitures, éclaboussures à l'écran, circuit neuf à chaque course |
 | Les armes | Chaque arme : présente ou non, puissance, durée, portée |
 | Le salon | Vote du circuit, pause pour tous, verrou, places, nom, mot de passe (en ligne) |
 
@@ -84,10 +93,58 @@ Tout se change dans Options, clavier et manettes. Pour les manettes, deux régla
 | Stick ou croix | Se déplacer (maintiens pour défiler) et bouger les curseurs |
 | A ou ✕ | Valider, ouvrir une liste, ouvrir le clavier à l'écran sur un champ de texte |
 | B ou ○ | Retour, fermer une liste, annuler |
-| LB / RB, ou L1 / R1 | Changer d'onglet ou de décor (options, circuits, championnat), de joueur (garage) |
+| LB / RB, ou L1 / R1 | Changer d'onglet, ou sauter d'un panneau à l'autre quand il n'y a pas d'onglets (salon, championnat) |
+| Y ou △, au salon | Aller au garage |
+| X ou □, au salon en ligne | Écrire un message |
 | Start ou Options | Lancer la course au salon, valider le garage |
 
+**À plusieurs sur le même PC** : au garage ou au salon, appuie sur A ou ✕ avec une manette libre, son joueur entre tout seul dans la partie.
+
 Avec une manette, « Exporter » range le fichier dans tes Documents, et « Importer » cherche dans Documents, Téléchargements et sur le Bureau : les fenêtres de fichiers de Windows ne se pilotent pas à la manette.
+
+## Version 0.8.0
+
+**Mondes et circuits**
+
+- Douze nouveaux mondes : Lune (on y pèse moins lourd), station spatiale, aquarium, Halloween, train électrique, Far West, grenier, supermarché, chantier, cantine, volcan et montagne. 27 mondes, 152 circuits et 27 arènes
+- Montagne : vraies courses de côte et descentes, avec un départ en bas et une arrivée en haut (ou l'inverse), neige au sommet et route abîmée
+- Nouveau fabricant de circuits : formes bien plus variées, circuits nettement plus longs, un, deux ou trois étages, routes qui se séparent, tunnels, longues passerelles qui tournent, plateformes tournantes et navettes au-dessus du vide, jets et souffleries
+- De vrais ciels dehors, de vraies pièces dedans : murs, fenêtres, objets accrochés. Des ampoules qui clignotent à la foire, à Noël, au casino, au flipper…
+- Ponts, rampes et tunnels construits dans la matière de chaque monde
+- Loopings refaits : tu gardes ta place et tu braques dedans, la caméra tourne en douceur, et trop lent tu tombes
+
+**Armes et véhicules**
+
+- Six nouvelles armes, 31 en tout : boîte de clous, pigeon voyageur, aimant géant, boule de bowling, sèche-cheveux et chewing-gum
+- Toutes les armes se voient sur la voiture dès qu'elles sont prêtes, et leurs effets aussi : gant à ressort, tas de chantilly, vague de lessive, nuage rose du gaz hilarant
+- Les pièges posés sur la piste y restent
+- Cadeaux en papier brillant ; un double cadeau, c'est deux boîtes empilées
+- Sept nouveaux véhicules, 29 en tout : bus scolaire, dépanneuse, voiturette de golf, van à fleurs, fauteuil de bureau, valise et rover lunaire
+- Feux stop, feux de recul, pneu à plat visible, et klaxon au choix au garage parmi 22
+
+**Conduite**
+
+- Jauge Arcade / Simulation pour chaque vue : poids, freinage, roues qui patinent
+- Aspiration derrière une voiture, petit coup de pouce au départ si tu accélères au bon moment
+
+**Partie et menus**
+
+- L'image ne se fige plus à l'arrivée : compte à rebours pour les autres, nom du gagnant en géant, confettis, et les voitures continuent de rouler derrière les résultats
+- Remise des prix : un trophée pour chacun, et les plus beaux exploits au podium du championnat
+- Championnat au hasard en un clic, nouvelles coupes, et choix de la vue
+- Salon rangé en trois panneaux, avec un bavardage entre joueurs en ligne
+- Navigation à la manette refaite : le bouton choisi grossit, le voisin est toujours celui qu'on voit, et LB / RB sautent d'un panneau à l'autre
+- Une manette libre rejoint la partie toute seule ; jamais deux joueurs sur la même
+- « Kart » s'appelle maintenant « Vue de derrière »
+- Atelier en quatre onglets : forme, relief, pièges, bonus
+- Tous les effets graphiques peuvent être vraiment coupés, résolution 3D jusqu'à 25 %, petites fenêtres, limite à 30 images/s, et « Patate » coupe tout
+- Volume général, et musique bien plus douce au départ
+
+**Corrigé**
+
+- Les pointes rouges sous les ponts, les drapeaux enfoncés dans le sol, les pseudos les uns sur les autres
+- Arbres, champignons et autres décors dont on voyait l'intérieur ; les nains de jardin ont enfin des mains ; le plancher de la chargeuse
+- Le score ne dépasse plus l'objectif, et « 1 point » s'écrit sans s
 
 ## Version 0.7.0
 
