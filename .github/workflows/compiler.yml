@@ -18,15 +18,21 @@ env:
 jobs:
   windows:
     runs-on: ubuntu-latest
-    timeout-minutes: 70
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v6
 
       - name: Déballer le jeu
         run: |
           mkdir -p sortie captures journaux
-          if [ -f jeu.zip ]; then rm -rf jeu && unzip -q jeu.zip -d jeu; fi
-          test -f jeu/project.godot || { echo "::error::Je ne trouve pas jeu.zip à la racine du dépôt."; exit 1; }
+          # le jeu arrive en plusieurs zips (GitHub limite chaque fichier à 25 Mo) : on les réunit
+          rm -rf jeu
+          if ls jeu-*.zip >/dev/null 2>&1; then for z in jeu-*.zip; do unzip -qo "$z" -d jeu; done
+          elif [ -f jeu.zip ]; then unzip -q jeu.zip -d jeu; fi
+          test -f jeu/project.godot || { echo "::error::Je ne trouve pas jeu-1.zip à la racine du dépôt."; exit 1; }
+          N=$(cat jeu/morceaux.txt 2>/dev/null || echo 1)
+          M=$(ls jeu-*.zip 2>/dev/null | wc -l)
+          [ "$M" -eq 0 ] || [ "$M" -eq "$N" ] || { echo "::error::Il faut $N fichiers jeu-1.zip, jeu-2.zip… et j'en vois $M."; exit 1; }
 
       - name: Garder Godot en cache
         id: cache
@@ -79,7 +85,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           V=$(sed -n 's/^config\/version="\(.*\)"/\1/p' jeu/project.godot)
-          test -n "$V" || { echo "::error::Numéro de version introuvable dans jeu.zip."; exit 1; }
+          test -n "$V" || { echo "::error::Numéro de version introuvable dans le jeu."; exit 1; }
           mkdir -p publier
           cp sortie/PocketRockets.exe publier/PocketRockets.exe
           cp "sortie/Lancer sur un vieux PC.bat" publier/Vieux-PC.bat
