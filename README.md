@@ -74,13 +74,13 @@ Dans l'atelier, « Exporter en fichier » crée un `.pocket`. Pour en récupére
 
 ## Jouer en ligne
 
-L'hôte clique sur « Héberger » et donne à ses copains le **code de 6 caractères** affiché au salon. Ils le tapent dans « Je rejoins un pote », et c'est tout. Tout le monde doit avoir la même version.
+L'hôte clique sur « Héberger » et donne à ses copains le **code de 6 caractères** affiché au salon. Ils le tapent dans « Jouer en ligne », et c'est tout. Tout le monde doit avoir la même version.
 
 **Relais internet** : la partie passe par Epic Online Services. Rien à régler sur la box, pas de compte à créer. Chaque joueur garde toujours le même code. S'il ne répond pas, le jeu passe en connexion directe.
 
 **Donner la partie** : l'hôte peut la confier à un autre joueur, au salon ou en pause. S'il quitte ou si son PC plante, un autre prend la suite tout seul : la course se met en pause quelques secondes et repart du dernier point de passage. Seulement avec le relais.
 
-**Parties ouvertes à tous** : coche « Partie visible par tout le monde » dans l'onglet « Le salon » des réglages, et n'importe qui peut entrer sans code.
+**Rechercher une partie** : l'écran « Jouer en ligne » montre les parties ouvertes en ce moment, et on y entre sans code. Une partie est visible par tout le monde dès sa création : pour rester entre vous, décoche « Visible par tout le monde » avant d'héberger (ou plus tard, dans l'onglet « Le salon » des réglages), ou mets un mot de passe. Seulement avec le relais.
 
 **Connexion directe** : décoche « Relais internet ». Le jeu demande alors à la box d'ouvrir le port (UPnP). Sans UPnP, redirige le port **24242 en UDP** vers le PC de l'hôte.
 
@@ -131,6 +131,29 @@ Tout se change dans Options, clavier et manettes. Pour les manettes, deux régla
 **À plusieurs sur le même PC** : au garage ou au salon, appuie sur A ou ✕ avec une manette libre, son joueur entre tout seul dans la partie.
 
 Avec une manette, « Exporter » range le fichier dans tes Documents, et « Importer » cherche dans Documents, Téléchargements et sur le Bureau : les fenêtres de fichiers de Windows ne se pilotent pas à la manette.
+
+## Version 0.9.2
+
+**En ligne**
+
+- Les parties sont visibles par défaut, avec une case « Visible par tout le monde » au moment d'héberger
+- « Rechercher une partie » : les parties ouvertes s'affichent directement sur l'écran « Jouer en ligne »
+
+**Image**
+
+- Le turbo crache de vraies flammes
+- Garde-corps propres à chacun des 27 mondes : bois, métal, carrelage, rayures de chantier…
+- Plage, piscine, salle de bain et montagne : la route se détache bien du décor
+- Lune et espace : les lampes ne brûlent plus la route
+- Garage, volcan et dessous de ponts plus clairs, et des ombres moins noires partout
+- Murs des pièces nets : plus de pointillés entre les bandes
+- Nouvelle image d'accueil, avec les voitures d'aujourd'hui
+
+**Lisibilité**
+
+- La liste des joueurs a un fond sombre : elle se lit sur tous les décors
+- Les pseudos ne se chevauchent plus dans le peloton, même en écran partagé
+- Les menus se limitent à 60 images par seconde : la carte graphique souffle
 
 ## Version 0.9.1
 
