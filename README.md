@@ -10,6 +10,8 @@ Au salon, deux gros boutons : **Vue du dessus** (façon petites voitures sur la 
 
 **Le départ** : accélère pile quand le « 1 » disparaît, tu pars un poil devant. Trop tôt, les roues patinent.
 
+**Le burn** : trop de gaz d'un coup et les roues patinent, tu perds de la vitesse. La jauge autour du compteur te le dit : vert ça accroche, jaune c'est la limite, rouge ça brûle. Lâche un peu, puis remets les gaz.
+
 **L'aspiration** : colle-toi derrière quelqu'un, l'air te tire, décale-toi et double.
 
 **La fin de course** : dès que le premier arrive, un compte à rebours de 15 secondes s'affiche en haut pour les autres (réglable jusqu'à 30).
@@ -19,6 +21,12 @@ Au salon, deux gros boutons : **Vue du dessus** (façon petites voitures sur la 
 - *Par manches* : le dernier encore là marque 2 points, le deuxième 1, le premier largué en perd 1 ; tout le monde repart du dernier point de passage.
 - *Retour direct* : tu perds 1 point et tu reviens tout de suite ; passer en tête un point de passage sur trois rapporte 2 points.
 
+## Pendant la course
+
+**Événements et météo** : pluie, orage, neige, brouillard, tempête de sable, tornade, vague, chat qui donne des coups de patte, objets qui tombent, flaques, panne de courant… chaque monde a les siens. Une cible rouge au sol annonce ce qui va tomber. Une soucoupe volante peut enlever le premier pour le reculer, ou le dernier pour l'avancer.
+
+**Passages secrets** : deux circuits sur trois environ en ont un ou deux. Certains sont cachés derrière des cartons ou un buisson qu'il faut enfoncer. Une fois trouvé, le passage apparaît en vert pointillé sur la carte.
+
 ## Compiler (GitHub)
 
 1. Crée un dépôt vide, privé ou public.
@@ -26,15 +34,31 @@ Au salon, deux gros boutons : **Vue du dessus** (façon petites voitures sur la 
 3. Onglet **Actions** : « Compiler le jeu » démarre tout seul.
 4. Quand la pastille est verte, ouvre l'exécution et télécharge **PocketRockets-Windows** en bas de page.
 
+Pour le jeu en ligne par relais, ajoute aussi les cinq secrets décrits plus bas. Sans eux, le jeu compile quand même et passe en connexion directe.
+
 `Captures-et-journaux` contient les captures d'écran du jeu et les journaux, utiles en cas de pépin.
+
+## Les secrets Epic
+
+Dans le dépôt : **Settings**, **Secrets and variables**, **Actions**, **New repository secret**. Les valeurs viennent des paramètres du produit, sur le portail développeur d'Epic.
+
+| Nom du secret | À copier depuis le portail |
+|---|---|
+| `EPIC_PRODUIT` | Identifiant du produit |
+| `EPIC_BAC` | Identifiant du bac à sable « Live » |
+| `EPIC_DEPLOIEMENT` | Identifiant de déploiement « Live » |
+| `EPIC_CLIENT` | Identifiant du client |
+| `EPIC_CLE` | Clé secrète du client |
+
+Ne les écris jamais dans un fichier du dépôt.
 
 ## Mettre à jour
 
-Remplace les fichiers `jeu-1.zip`, `jeu-2.zip`… par les nouveaux. En venant de la 0.7.0 : supprime l'ancien `jeu.zip` et remplace aussi `.github/workflows/compiler.yml`.
+Remplace les fichiers `jeu-1.zip`, `jeu-2.zip`… par les nouveaux, et supprime ceux qui ne sont plus dans la livraison. En venant de la 0.8.0 ou avant, remplace aussi `.github/workflows/compiler.yml`.
 
 ## Lancer le jeu
 
-`PocketRockets.exe` suffit : un seul fichier, rien à installer. Sur un PC ancien, ou si l'écran reste noir, utilise « Lancer sur un vieux PC.bat » (à garder dans le même dossier) et choisis « Patate » dans les options.
+Décompresse `PocketRockets.zip` dans un dossier et lance `PocketRockets.exe`. Rien à installer, mais garde les fichiers `.dll` à côté : ils servent au jeu en ligne. Sur un PC ancien, ou si l'écran reste noir, utilise « Lancer sur un vieux PC.bat » (à garder dans le même dossier) et choisis « Patate » dans les options.
 
 Tes réglages et circuits sont rangés par Windows dans `%APPDATA%\Godot\app_userdata\Pocket Rockets`.
 
@@ -52,21 +76,27 @@ Dans l'atelier, « Exporter en fichier » crée un `.pocket`. Pour en récupére
 
 L'hôte clique sur « Héberger » et donne à ses copains le **code de 6 caractères** affiché au salon. Ils le tapent dans « Je rejoins un pote », et c'est tout. Tout le monde doit avoir la même version.
 
-Le jeu demande tout seul à la box d'ouvrir le port (UPnP). Si le salon affiche un message rouge, « Comment faire ? » explique quel réglage activer sur ta box. Sans UPnP : redirige le port **24242 en UDP** vers le PC de l'hôte.
+**Relais internet** : la partie passe par Epic Online Services. Rien à régler sur la box, pas de compte à créer. Chaque joueur garde toujours le même code. S'il ne répond pas, le jeu passe en connexion directe.
+
+**Donner la partie** : l'hôte peut la confier à un autre joueur, au salon ou en pause. S'il quitte ou si son PC plante, un autre prend la suite tout seul : la course se met en pause quelques secondes et repart du dernier point de passage. Seulement avec le relais.
+
+**Parties ouvertes à tous** : coche « Partie visible par tout le monde » dans l'onglet « Le salon » des réglages, et n'importe qui peut entrer sans code.
+
+**Connexion directe** : décoche « Relais internet ». Le jeu demande alors à la box d'ouvrir le port (UPnP). Sans UPnP, redirige le port **24242 en UDP** vers le PC de l'hôte.
 
 **Mes copains** : ajoute un copain avec son code. Quand il ouvre une partie, le jeu te prévient et tu le rejoins en un clic.
 
 ## Réglages de la partie
 
-Bouton « Réglages de la partie » au salon, seul comme en ligne, et aussi en pause pour celui qui héberge. Tout change en direct, sauf la jauge marquée d'une étoile.
+Bouton « Réglages de la partie » au salon, seul comme en ligne, et aussi en pause pour celui qui héberge. Tout change en direct, sauf les jauges marquées d'une étoile.
 
 | Onglet | Dedans |
 |---|---|
-| La course | Vitesse, power-ups, doubles cadeaux, choses qui bougent, décor fixe, durée du clignotement, temps pour finir |
-| La conduite | Glisse, simulation et aspiration, avec un réglage par vue |
+| La course | Vitesse, power-ups, doubles cadeaux, choses qui bougent, événements et météo, plateformes mobiles, décor fixe, durée du clignotement, temps pour finir |
+| La conduite | Glisse et simulation (un réglage par vue), accélération, burn, aspiration |
 | Les règles | Nombre de voitures, aide aux derniers, chocs entre voitures, éclaboussures à l'écran, circuit neuf à chaque course |
 | Les armes | Chaque arme : présente ou non, puissance, durée, portée |
-| Le salon | Vote du circuit, pause pour tous, verrou, places, nom, mot de passe (en ligne) |
+| Le salon | Vote du circuit, pause pour tous, verrou, partie visible par tous, places, nom, mot de passe (en ligne) |
 
 ## Les armes
 
@@ -101,6 +131,51 @@ Tout se change dans Options, clavier et manettes. Pour les manettes, deux régla
 **À plusieurs sur le même PC** : au garage ou au salon, appuie sur A ou ✕ avec une manette libre, son joueur entre tout seul dans la partie.
 
 Avec une manette, « Exporter » range le fichier dans tes Documents, et « Importer » cherche dans Documents, Téléchargements et sur le Bureau : les fenêtres de fichiers de Windows ne se pilotent pas à la manette.
+
+## Version 0.9.1
+
+- L'anneau sous la voiture suit le sol point par point : il ne s'enfonce plus en pente, en dévers ou sur les bosses
+
+## Version 0.9.0
+
+**Circuits**
+
+- Un moment fort sur chacun des 135 circuits de course : saut géant, objets énormes qui tombent ou qui roulent, grande roue posée sur la route, géants qui montent la garde, long tunnel…
+- Passages secrets, parfois cachés. Ils s'affichent sur la carte une fois trouvés
+- Longues routes sur pilotis, dans la matière de chaque monde : pots de conserve, livres, sucres d'orge, jetons, échafaudage… On peut rouler dessous
+- Six plateformes qui bougent : bascule, pont-levis, plateforme balancée, ascenseur, dalles qui tombent, tapis roulant
+- Vingt vraies navettes, une par type de monde, à la place des disques colorés
+
+**Événements**
+
+- Météo et catastrophes propres à chaque monde, annoncées et réglables de 0 à 200 %
+- Une soucoupe volante qui enlève le premier ou donne un coup de pouce au dernier
+
+**En ligne**
+
+- Relais Epic : plus rien à ouvrir sur la box, et un code qui ne change jamais
+- L'hôte peut donner la partie. S'il s'en va, un autre la reprend, même en pleine course
+- Parties ouvertes à tous
+
+**Conduite et véhicules**
+
+- Jauge d'accélérateur autour du compteur : trop de gaz et les roues brûlent. Jauges « Accélération » et « Burn » dans les réglages
+- Nouveau véhicule, Le Trône : des toilettes à roulettes, lunette qui claque et papier qui se déroule
+- Les roues restent au sol quand la voiture penche
+- Armes centrées sur chaque voiture ; la triple roquette montre ce qu'il reste
+
+**Image**
+
+- Les 30 véhicules refaits : peinture vernie, vitres teintées, phares, calandres, rétroviseurs, pneus sculptés
+- De vraies lumières : lampes et guirlandes éclairent le sol et les voitures, phares dans le noir et sous les tunnels
+- Ambiances plus marquées à la foire, à Noël, au casino, au flipper, à Halloween, sur le volcan et dans l'espace
+- Décors plus propres, sols plus fins, pigeon en 3D, éclaboussures réalistes sur l'écran
+
+**Corrigé**
+
+- En écran partagé, chacun ne voit que son propre cercle
+- On n'entre plus dans la pente à la montagne, et la caméra ne traverse plus les objets
+- Plus de vieilles boules sur les sapins de Noël
 
 ## Version 0.8.0
 
