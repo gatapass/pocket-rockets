@@ -94,6 +94,7 @@ jobs:
             [ -s "sortie/$f" ] || cp "$(find jeu/addons -name "$f" | head -1)" sortie/
           done
           cp README.md sortie/LISEZ-MOI.txt 2>/dev/null || true
+          cp jeu/LICENCES.txt sortie/LICENCES.txt 2>/dev/null || true
           printf '@echo off\r\nrem Rendu simplifie, pour les PC sans carte graphique recente\r\nstart "" "%%~dp0PocketRockets.exe" --rendering-method gl_compatibility\r\n' > "sortie/Lancer sur un vieux PC.bat"
 
       - uses: actions/upload-artifact@v6
