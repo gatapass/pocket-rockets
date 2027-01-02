@@ -23,9 +23,15 @@ Au salon, deux gros boutons : **Vue du dessus** (façon petites voitures sur la 
 
 ## Pendant la course
 
-**Événements et météo** : pluie, orage, neige, brouillard, tempête de sable, tornade, vague, chat qui donne des coups de patte, objets qui tombent, flaques, panne de courant… chaque monde a les siens. Une cible rouge au sol annonce ce qui va tomber. Une soucoupe volante peut enlever le premier pour le reculer, ou le dernier pour l'avancer.
+**Événements et météo** : pluie, orage, neige, brouillard, tempête de sable, tornade, vague, chat qui donne des coups de patte, objets qui tombent, flaques… chaque monde a les siens. La pluie se coupe dans les réglages de la partie, onglet « Les règles ». Une cible rouge au sol annonce ce qui va tomber. Une soucoupe volante peut enlever le premier pour le reculer, ou le dernier pour l'avancer.
 
-**Passages secrets** : deux circuits sur trois environ en ont un ou deux. Certains sont cachés derrière des cartons ou un buisson qu'il faut enfoncer. Une fois trouvé, le passage apparaît en vert pointillé sur la carte.
+**Passages secrets** : la plupart des circuits en ont un ou deux. Cherche les indices : des traces de pneus qui partent dans le décor, un buisson ou des cartons suspects. Une fois trouvé, le passage apparaît en vert pointillé sur la carte.
+
+**Les bacs** : sur certains circuits, la route s'arrête devant le vide, et il faut monter sur le bac (une éponge, un radeau, une palette…). Un panneau, puis un damier jaune et noir et un feu te préviennent. Attends le vert.
+
+**Les passerelles** : la route se sépare en deux, avec le vide au milieu. L'une est large, l'autre est étroite et garnie de cadeaux.
+
+**Le sol** : hors de la route, le sable freine, la glace glisse, le carrelage aussi. L'hôte règle la force de l'effet.
 
 ## Compiler (GitHub)
 
@@ -54,7 +60,7 @@ Ne les écris jamais dans un fichier du dépôt.
 
 ## Mettre à jour
 
-Remplace les fichiers `jeu-1.zip`, `jeu-2.zip`… par les nouveaux, et supprime ceux qui ne sont plus dans la livraison. En venant de la 0.8.0 ou avant, remplace aussi `.github/workflows/compiler.yml`.
+Remplace les fichiers `jeu-1.zip`, `jeu-2.zip`… par les nouveaux, et supprime ceux qui ne sont plus dans la livraison. En venant de la 0.9.2 ou avant, remplace aussi `.github/workflows/compiler.yml`.
 
 ## Lancer le jeu
 
@@ -93,14 +99,27 @@ Bouton « Réglages de la partie » au salon, seul comme en ligne, et aussi en p
 | Onglet | Dedans |
 |---|---|
 | La course | Vitesse, power-ups, doubles cadeaux, choses qui bougent, événements et météo, plateformes mobiles, décor fixe, durée du clignotement, temps pour finir |
-| La conduite | Glisse et simulation (un réglage par vue), accélération, burn, aspiration |
-| Les règles | Nombre de voitures, aide aux derniers, chocs entre voitures, éclaboussures à l'écran, circuit neuf à chaque course |
+| La conduite | Glisse et simulation (un réglage par vue), accélération, burn, aspiration, poids des voitures, effet des sols |
+| Les règles | Nombre de voitures, aide aux derniers, chocs entre voitures, éclaboussures à l'écran, pluie et orages, circuit neuf à chaque course |
 | Les armes | Chaque arme : présente ou non, puissance, durée, portée |
 | Le salon | Vote du circuit, pause pour tous, verrou, partie visible par tous, places, nom, mot de passe (en ligne) |
 
+## Les options
+
+| Rubrique | Dedans |
+|---|---|
+| Image | Qualité, affichage, résolution, ombres, couleurs, effet maquette, compteurs. Le reste est sous « Réglages avancés » |
+| Lumières | Une jauge pour chaque lumière : générale, lampes du décor, bord de route, phares, halo, ombres, brume. Plus deux effets pour les PC puissants |
+| Sensations | Suspension, inclinaison, traits de vitesse, vibrations du sol, secousses, caméra |
+| Son | Volumes |
+| Commandes | Touches et manettes |
+| Nouveautés | Un interrupteur par effet, avec « Tout activer » et « Tout couper » |
+
+Ouvre les options en pleine course, avec Pause : dans Lumières et Nouveautés, la course reste visible derrière et change en direct.
+
 ## Les armes
 
-Tu peux en porter deux : tu tires celle du grand rond, puis l'autre prend sa place. Tire en gardant une direction vers l'avant ou vers l'arrière pour choisir le sens. Leur mode d'emploi est dans Options, onglet « Jeu ».
+Tu peux en porter deux : tu tires celle du grand rond, puis l'autre prend sa place. Tire en gardant une direction vers l'avant ou vers l'arrière pour choisir le sens. Leur mode d'emploi est dans Options, rubrique « Nouveautés ».
 
 ## Commandes
 
@@ -131,6 +150,56 @@ Tout se change dans Options, clavier et manettes. Pour les manettes, deux régla
 **À plusieurs sur le même PC** : au garage ou au salon, appuie sur A ou ✕ avec une manette libre, son joueur entre tout seul dans la partie.
 
 Avec une manette, « Exporter » range le fichier dans tes Documents, et « Importer » cherche dans Documents, Téléchargements et sur le Bureau : les fenêtres de fichiers de Windows ne se pilotent pas à la manette.
+
+## Version 0.9.3
+
+**Circuits**
+
+- Plateformes mobiles obligatoires : la route s'arrête, on prend le bac. Panneaux, damier et feu avant chaque traversée
+- Routes qui se séparent en deux passerelles, avec le vide au milieu
+- Passages secrets plus nombreux, avec des indices pour les trouver
+- Décor allégé : moins d'objets, mieux choisis, et des couleurs accordées dans chaque monde
+- Les traces et les pièges s'effacent après un tour environ
+- Ce qui tombe sur la piste est maintenant pendu à un portique
+- Montagne refaite : vraies falaises, mer de nuages, route visible sous la neige
+- Forêt et aquarium aux couleurs plus nettes, vides et talus bien dessinés, plus rien qui flotte au-dessus d'un trou
+
+**Lumières**
+
+- Les lumières du bord de route ne restent que dans les mondes de fête et l'espace
+- Phares moins blancs
+- Vue du dessus : sous un pont ou dans un tunnel, le toit s'ouvre en rond, en douceur, autour de ta voiture
+- Une jauge pour chaque lumière
+- Pour les PC puissants : lumière qui rebondit et brume épaisse, éteintes au départ
+
+**Conduite**
+
+- Une suspension par roue, une caisse qui penche et qui plonge
+- Chaque voiture a son poids, chaque sol a son effet, son bruit et sa vibration
+- Moteur vivant, traits de vitesse au turbo
+
+**Véhicules**
+
+- Ils s'écrasent à l'atterrissage, s'étirent au turbo, trépignent, tremblent et boudent
+- Plus ronds, grosses roues, peinture vernie qui reflète le décor
+- Antennes, tartines, glace, canard de bain : ça gigote
+- Un coup de klaxon, et la voiture se cabre
+
+**Armes et événements**
+
+- Le marteau garde sa taille quand il frappe, les fusées sont couchées, prêtes à partir
+- Les projectiles partent de l'arme que tu vois sur la voiture, à la même taille
+- Pluie, tornade, brume, tempête de sable et flaques refaites
+- La panne de lumière est supprimée. La pluie peut se couper
+
+**Menus**
+
+- Options en six rubriques : Image, Lumières, Sensations, Son, Commandes, Nouveautés
+- Chaque nouvel effet s'active ou se coupe d'un clic
+
+**Diffusion**
+
+- `LICENCES.txt` accompagne le jeu, avec un mot sur la vie privée
 
 ## Version 0.9.2
 
@@ -330,4 +399,4 @@ Avec une manette, « Exporter » range le fichier dans tes Documents, et « Impo
 
 ## Crédits
 
-Moteur Godot 4.5.2 (licence MIT). Polices Anton et Bitter (SIL OFL), DejaVu Sans. Modèles, textures, sons et musiques fabriqués pour le jeu.
+Moteur Godot 4.5.2 (licence MIT). Polices Anton et Bitter (SIL OFL), DejaVu Sans. Modèles, textures, sons et musiques fabriqués pour le jeu. Jeu en ligne : Epic Online Services et l'extension EOSG (licence MIT). Le détail est dans `LICENCES.txt`.
